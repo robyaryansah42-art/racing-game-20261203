@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Sunset Ridge Grand Prix</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #101418; overflow: hidden; }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  canvas { display: block; background: #2e7d32; border-radius: 6px; box-shadow: 0 8px 40px rgba(0,0,0,.6); }
+  #hud {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 10px; font-family: "Segoe UI", system-ui, sans-serif;
+    pointer-events: none; user-select: none; z-index: 5;
+  }
+  .chip {
+    background: rgba(12, 16, 22, .82); color: #f2f5f7; border: 1px solid rgba(255,255,255,.14);
+    border-radius: 8px; padding: 6px 14px; text-align: center; min-width: 86px;
+  }
+  .chip .lbl { font-size: 10px; letter-spacing: .14em; color: #9fb3c8; text-transform: uppercase; }
+  .chip .val { font-size: 22px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .chip.speed .val { color: #ffd23f; }
+  .chip.pos .val { color: #7ee081; }
+  #toast {
+    position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%);
+    font-family: "Segoe UI", system-ui, sans-serif; font-size: 64px; font-weight: 800;
+    color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.7); z-index: 6; pointer-events: none;
+  }
+  #help {
+    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+    font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; color: rgba(255,255,255,.85);
+    background: rgba(12,16,22,.55); padding: 5px 12px; border-radius: 999px; z-index: 5; pointer-events: none;
+  }
+  #selftest { position: absolute; left: -9999px; top: 0; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="800"></canvas>
+  <div id="hud">
+    <div class="chip"><div class="lbl">Lap</div><div class="val" id="hud-lap">1/3</div></div>
+    <div class="chip speed"><div class="lbl">Speed</div><div class="val" id="hud-speed">0 km/h</div></div>
+    <div class="chip pos"><div class="lbl">Position</div><div class="val" id="hud-pos">4th</div></div>
+    <div class="chip"><div class="lbl">Time</div><div class="val" id="hud-time">0:00.0</div></div>
+    <div class="chip"><div class="lbl">Best Lap</div><div class="val" id="hud-best">--:--.-</div></div>
+  </div>
+  <div id="toast"></div>
+  <div id="help">W / &uarr; accelerate &nbsp;&middot;&nbsp; S / &darr; brake &nbsp;&middot;&nbsp; A D steer &nbsp;&middot;&nbsp; Space handbrake &nbsp;&middot;&nbsp; R restart &nbsp;&middot;&nbsp; M mute &nbsp;&middot;&nbsp; Click Start to race</div>
+  <div id="selftest"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
